@@ -38,11 +38,11 @@ Put your website at the end of the first line:
 ```
 Get my website set up for SEO: https://your-website.com
 
-The SEO skills are already in my my-website-seo repo. Do all of this in one thread and ask me your questions there.
+The SEO skills are already in this project's GitHub repo. Do all of this in one thread and ask me your questions there.
 
 1. Open .claude/skills/seo-prep/SKILL.md and follow it for my website. If I left the example address in, ask me for mine.
 2. If this project isn't allowed to open my website yet, put up the card that allows it so I can say yes.
-3. Save your work to the main branch of my-website-seo as you go, with no pull request, so my Monday check can see it. Only do that in my-website-seo, never in my website's own code.
+3. Save your work to the main branch of that same repo as you go, with no pull request, so my Monday check can see it. If my website's code is in this project too, never save it there.
 
 Explain each step in plain words and ask me one question at a time. I'll answer with voice-to-text.
 ```
