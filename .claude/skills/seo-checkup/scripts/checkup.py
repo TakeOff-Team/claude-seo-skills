@@ -345,6 +345,8 @@ def main():
     first = s.fetch(site, a.ua)
     if first["status"] == 0 and site.startswith("https://") and "://" not in a.site:
         first = s.fetch("http://" + a.site, a.ua)
+    if s.cloud_block(first):
+        sys.exit(s.CLOUD_NOTE % site)
     if first["status"] == 0 and re.search(r"closed connection|reset|RemoteDisconnected|BadStatusLine", str(first["error"]), re.I):
         sys.exit("BLOCKED: %s hung up on this checker. The site's security is probably stopping automated visits. See 'If the site won't let the checker in' in SKILL.md." % site)
     if first["status"] == 0:

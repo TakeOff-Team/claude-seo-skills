@@ -22,6 +22,8 @@ for _out in (sys.stdout, sys.stderr):  # Windows can stop on characters it doesn
 
 def snapshot(url):
     r = s.fetch(url)
+    if s.cloud_block(r):
+        sys.exit(s.CLOUD_NOTE % url)
     p = s.Page(r["final"], s.text_of(r)) if r["status"] == 200 and s.is_html(r) else None
     out = {"url": url, "status": r["status"], "ends_at": r["final"], "steps": len(r["hops"]), "error": r["error"]}
     if not p and r["status"] == 200:

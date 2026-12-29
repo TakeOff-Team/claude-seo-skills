@@ -3,7 +3,7 @@ name: seo-prep
 description: "Gets a website ready for the SEO skills with a short guided questionnaire. Run it first, once per site: it searches what the project already knows about the business, looks at the live site, shows the person what it found, then asks what kind of business it is, what they want search to bring them (new clients, sales, sign-ups, readers or being known), and anything still missing. Always checks in before saving, even when it already has every answer. Use when someone says 'set up my SEO', 'onboard my site', 'get my website ready for SEO', 'help me with my SEO', gives a website and wants help with Google or AI search for the first time, or runs /seo-prep. Also use when the business changes: a new service, town, goal or price."
 group: SEO
 summary: A short guided questionnaire. Learns your business, your goal and your site once, so the other SEO skills never start from zero. Run this first
-version: 1.4.1
+version: 1.5.0
 outputs: []
 requires: []
 ---
@@ -33,6 +33,8 @@ No `site.json`? Open with this, in your own words:
 > It takes about 10 minutes. I'm only looking today, so nothing on your site changes. You can answer by talking."
 
 If you don't have the website address and it isn't in the project, ask for that now, and only that.
+
+**In a Claude Project?** Read "In a Claude Project" in `system.md` before you go on. It says where to save and how to check that their GitHub repo is private.
 
 ## 1. Look through what they already have
 
@@ -65,12 +67,12 @@ python3 .claude/skills/seo-checkup/scripts/checkup.py https://their-site.com --o
 
 This saves `SITE/first-look.json`: every page and its title, the platform it spotted, phone numbers, profiles it links to, and pages hidden from Google. It gives no score. Open the home page, the about page and two or three money pages, and read them like a customer would.
 
-If it stops with `BLOCKED`, see "If the site won't let the checker in" in the `/seo-checkup` skill.
+If it stops with `NOT ALLOWED YET`, see "If the cloud can't open the site" in the `/seo-checkup` skill. If it stops with `BLOCKED`, see "If the site won't let the checker in" in the `/seo-checkup` skill.
 
 Work out quietly how changes get made, so you don't have to ask:
 
 - `code`: this site's code is in the project and matches the live site. Note the build command, where titles live, and how it goes live
-- `code-elsewhere`: the code lives in another folder or project. Write down where
+- `code-elsewhere`: the code lives in another folder or project. Write down where. In a Claude Project and it's on GitHub? Offer to add that repo to this project, so you can make the fixes from here
 - `connector` or `by-hand`: find the platform in `references/platforms.md`. By hand works fine. A friend or a web person makes the changes? That's `by-hand` too: you write it, they pass it on
 
 Can't tell what it's built on? Put your best guess on that line of the card, like "I couldn't tell, so I'll guess you change it by hand".
@@ -158,7 +160,7 @@ Say what's ready in a line. Then hand them the next step:
 
 > "You're set up, and you won't have to do this again. Next is your checkup: I read your whole site and tell you the three things to do first. It takes a few minutes and changes nothing. Want me to start?"
 
-On a yes, open `.claude/skills/seo-checkup/SKILL.md` and go. They don't need to type anything.
+In a Claude Project, save your work first. On a yes, open `.claude/skills/seo-checkup/SKILL.md` and go. They don't need to type anything.
 
 ## Been here before
 

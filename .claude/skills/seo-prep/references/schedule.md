@@ -20,20 +20,20 @@ Read by `/seo-checkup` after the first checkup. Checked against the official doc
 
 The tool that runs it needs three things. Check each one:
 
-1. **The project:** the skills and the `SITE` folder, plus the files in `sources`
+1. **Their private GitHub repo,** with the skills, the `SITE` folder and the files in `sources`. In a Claude Project it's already there
 2. **Search Console:** connected in that tool too. See `search-console.md`
 3. **A way to change the site,** if they want to say yes from there: the code, or the website's connector. Without it, it still checks and drafts, and they make the change in Claude
 
 ## Pick one home
 
-Ask: "Do you want this to run on your computer, or in the cloud so it works with your laptop closed?"
+Ask: "Want me to run this every Monday from here? It works with your laptop closed." That's Claude Scheduled Tasks, and it's the one to suggest. Mention the others only if they use them.
 
 | | Best for | Needs |
 |---|---|---|
-| **This computer** | The easiest start | The Claude desktop app open and the computer awake. If it's asleep, it catches up when it wakes |
-| **Claude cloud** | Runs with the laptop closed | The project in a private GitHub repo |
-| **Claude Duet** | They want it to message them on their phone | A paid Claude plan. Not in the EEA, UK or Switzerland yet. The project has to reach its cloud computer |
-| **Grok Bot** | They already use one | A plan that includes it, and a way for the Bot to get the project, usually the same private GitHub repo |
+| **Claude Scheduled Tasks** | Almost everyone. Runs in the cloud with the laptop closed | The private GitHub repo |
+| **Claude Duet** | They want it to message them on their phone | A paid Claude plan. Not in the EEA, UK or Switzerland yet |
+| **Grok Bot** | They already use one | A plan that includes it, and the same private GitHub repo |
+| **Their computer** | They set this up in a folder and don't want GitHub | The Claude desktop app open and the computer awake. If it's asleep, it catches up when it wakes |
 
 One home only. Last week's results have to be there, or it can't tell what changed.
 
@@ -49,35 +49,33 @@ Fill in the site before you give it to them.
 >
 > If you couldn't read the site, say that and don't use old numbers.
 
-## This computer (Claude desktop app)
+## Claude Scheduled Tasks
 
-Offer to set it up for them if this app has a scheduling tool. By hand:
+**In a Claude Project,** set it up for them. They say "run this every Monday" and you:
 
-1. Click **Scheduled** in the sidebar, then **New task**, then **Set up manually**
-2. Paste the prompt
-3. Under **Advanced settings**, turn on **Only on this computer** and pick this project's folder
-4. Set the trigger to **Weekly**, Monday morning, and create it
-5. Click **Run now** once and choose "always allow" for reading the site and saving files. Don't pick it for anything that changes the website
+1. Ask what time, and which time zone if you can't tell
+2. Create a weekly scheduled task in this project with the prompt above, plus:
 
-Each run opens as its own chat. They answer right there.
+   > Start from the newest version of my SEO repo's main branch. When you're done, save the SITE folder there. This is only for my SEO repo, never my website's code.
 
-## Claude cloud
+3. Run it once now and read the result with them
+4. Show them where it lives: the project's **Scheduled tasks** view, under the **+** next to the tabs
 
-A cloud run starts from a fresh copy of the project every time. It only remembers last week if the results are saved back, so the prompt has two extra lines.
+Each Monday opens as a new thread in the project. They answer in that thread.
 
-1. Put the project in a **private** GitHub repo, with `.claude/skills/`, the `seo/` folder and the files in `sources`. Offer to do this for them. Look through what's going up first, and leave out passwords, keys and customer details
+**Not in a Project?** A run starts from a fresh copy of the GitHub repo every time, so the results have to be saved back:
+
+1. Put the work in a **private** GitHub repo, with `.claude/skills/`, the `seo/` folder and the files in `sources`. Offer to do this for them. Look through what's going up first, and leave out passwords, keys and customer details
 2. Go to **claude.ai/code/routines** and click **New task**
-3. Paste the prompt, plus:
+3. Paste the prompt and the extra lines from above. If the repo also holds their website's code, use this instead of the extra lines:
 
-   > Before you start, if there's a branch called claude/seo-weekly, copy the SITE folder from it, so you have the last results, drafts and plan. When you're done, save the SITE folder to claude/seo-weekly and push only that branch.
+   > Before you start, if there's a branch called claude/seo-weekly, copy the SITE folder from it. When you're done, save the SITE folder to claude/seo-weekly and push only that branch.
 
 4. Set the trigger to a weekly schedule, pick the repo, and include the Search Console connection
-5. Edit the environment's **Network access**. Keep it on **Limited** and add their website, with and without `www`, under **Allowed domains**. Without this it can't open the site
+5. Edit the environment's **Network access**. Keep it on **Limited** and add their website as `their-site.com` and `*.their-site.com` under **Allowed domains**. Without this it can't open the site
 6. Create it, then click **Run now** and read the result
 
-They open the run to answer it. When they work on SEO in Claude on their computer, first say: "Get the SITE folder from the claude/seo-weekly branch." When they change something there, push it, so both copies match.
-
-The AI questions may not work from here. Do those by hand once a month.
+The "does Claude bring them up?" test may not work from the cloud. Use the paste-in way once a month.
 
 ## Claude Duet
 
@@ -87,7 +85,7 @@ Duet has its own computer in the cloud and messages them when something needs th
 
    > I want you to look after my website's SEO, THEIR-SITE.com. My project is in my private GitHub repo [LINK]. Can you open it and read .claude/skills/seo-checkup/SKILL.md? Tell me what you can and can't reach. Don't change anything.
 
-2. **It can't open the repo?** Some people have had trouble with GitHub in Duet. Don't fight it. Run the check in Claude cloud, and ask Duet to remind them: "Every Monday at 9, remind me to open my SEO check and answer it"
+2. **It can't open the repo?** Some people have had trouble with GitHub in Duet. Don't fight it. Run the check with Claude Scheduled Tasks, and ask Duet to remind them: "Every Monday at 9, remind me to open my SEO check and answer it"
 3. It can? Ask: "Which sites can you see in my Search Console?"
 4. Paste the prompt and add **"Do this every Monday at 8am, and keep it in its own channel."**
 5. Read the first result with them before they trust it
@@ -110,3 +108,15 @@ The Bot has its own computer in the cloud that keeps its files, so it remembers 
 5. Open the Bot's details, find the routine, and check **When to run**. Click **Test** if it's there
 
 Not comfortable letting the Bot make the change? They can paste its message to Claude in the project and say "do number 1". Each run uses some of their plan, so weekly is plenty.
+
+## Their computer (Claude desktop app)
+
+Offer to set it up for them if this app has a scheduling tool. By hand:
+
+1. Click **Scheduled** in the sidebar, then **New task**, then **Set up manually**
+2. Paste the prompt
+3. Under **Advanced settings**, turn on **Only on this computer** and pick this project's folder
+4. Set the trigger to **Weekly**, Monday morning, and create it
+5. Click **Run now** once and choose "always allow" for reading the site and saving files. Don't pick it for anything that changes the website
+
+Each run opens as its own chat. They answer right there.

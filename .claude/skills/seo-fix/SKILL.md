@@ -55,7 +55,7 @@ Every fact in the new text has to be in `facts.md` or already on their site. Nee
 
 - **Code:** new branch, smallest change that does the job. Run the build. Check the built page or the preview with `page_check.py`. Then ask before it goes live. Never push straight to the live branch
 - **Code with no git or preview** (saving a file changes the live site): copy the file to `SITE/before/` first, change one file, check it right away. The yes you got in step 3 is the yes to go live, so say that when you ask
-- **Code somewhere else:** ask them to open that project, or write the exact change so they can paste it to Claude there
+- **Code somewhere else:** in a Claude Project and it's on GitHub? Add that repo to the project and make the change there. Otherwise ask them to open that project, or write the exact change so they can paste it to Claude there
 - **Connector:** save as a draft if you can. Publishing is a separate yes
 - **By hand:** one change at a time, as laid out in `platforms.md`. Someone else updates the site? Write one message they can forward: the page, the old text, the new text. Check it once they say it's live
 

@@ -55,6 +55,21 @@ Want to know how ready the site is for AI assistants, or saw is-agentic.com? Tha
 | New website coming | `/seo-checkup` on the old site first, since `pages.csv` is the list of addresses to keep or forward. Run it again the day the new one goes live |
 
 
+## In a Claude Project
+
+This is the usual way people run these. You're in the cloud when `CLAUDE_CODE_REMOTE` is `true`. Nothing is on their computer, and every new thread starts from a fresh copy of their GitHub repo. **What isn't pushed to GitHub is gone.**
+
+- **First time in a repo, check it's private:** `gh api repos/OWNER/REPO --jq .private`. If it says `false`, stop before you save anything and ask them to make it private: on GitHub, **Settings > General > Change visibility**
+- **Start from the newest version:** `git pull origin main` before you read `SITE`
+- **Save after every step that writes a file:** commit `SITE` and push. Do it without asking, and say "Saved" in a few words
+- **Where to save:** if the repo only holds SEO work, like one made from the `claude-seo-skills` template, push straight to `main`. No pull request. That's how the next thread and the Monday check see it
+- **Never do that in the repo that holds their website's code.** A push to `main` there can change the live site. Save SEO work to a branch called `claude/seo-weekly`, and follow `/seo-fix` for changes to the site
+- **Stay in one thread** for setup, the checkup and the fixes, so their answers aren't spread around. They answer in the thread, not in the main project chat
+- **Can't push to `main`?** Push `claude/seo-weekly` instead, tell them in one line, and read from that branch next time
+- **Python is already there.** Skip the next section
+
+Their files may live in the project's **Context** tab. Those are under `/mnt/project-files`. Read them like any other notes.
+
 ## If `python3` isn't there
 
 The scripts need Python 3.8 or newer and nothing else. On Windows the command is often `py` or `python`, so try those and use whichever works. None of them? Tell them you need one free program, help them install it from https://www.python.org/downloads/, one click at a time, and carry on.

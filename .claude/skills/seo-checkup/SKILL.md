@@ -3,7 +3,7 @@ name: seo-checkup
 description: "Shows someone where their website stands in Google and in AI answers (ChatGPT, Claude, Gemini, Perplexity), in plain English, with a score and the three things to do first. Reads the live site, uses Search Console when it's there, asks real buyer questions to see if AI brings the business up, and compares with last time. Read-only. Use for 'check my SEO', 'SEO audit', 'why am I not on Google', 'do I show up in ChatGPT', 'my traffic dropped', 'what's my SEO score', a weekly SEO check, or /seo-checkup."
 group: SEO
 summary: Shows where you stand on Google and AI, with a score and the three things to do first. Run it weekly and it tells you what changed
-version: 1.1.2
+version: 1.2.0
 outputs: []
 requires: []
 optional: [search-console]
@@ -34,6 +34,16 @@ Usually takes under two minutes. It reads up to 600 pages and saves `findings.js
 ### If the site won't let the checker in
 
 The script stops with `BLOCKED`. The site's security is turning away automated visits. Don't try to sneak past it. Read the main pages another way (the built-in browser, or a web page tool like Firecrawl if it's connected), say the score is on hold, and suggest they allow the checker in their security settings if it's their site.
+
+### If the cloud can't open the site
+
+The script stops with `NOT ALLOWED YET`. In a Claude Project, the cloud space only opens websites on its list, and theirs isn't on it yet. Nothing is wrong with their site. Say: "I need your okay to open your website from here. I'm putting up a card, and you just accept it."
+
+Then update this environment yourself: keep network access on **Limited**, keep **Allow package managers** on, and add two lines to **Allowed domains**: `their-site.com` and `*.their-site.com`. They accept the card. Wait a minute and run it again. Still stuck? Start a new thread and carry on there.
+
+No card? They can do it by hand: **Project settings > Environment**, edit the cloud environment, **Network access**, and add the same two lines.
+
+Only add their own site. Don't open it up to everything.
 
 ### Is anything slipping?
 
@@ -172,7 +182,7 @@ Write `SITE/runs/<date>/review.json`. Leave out any part you didn't do:
 python3 .claude/skills/seo-checkup/scripts/report.py SITE/runs/<date>
 ```
 
-Open `report.html` for them.
+Open `report.html` for them. In a Claude Project, hand it over as a file so it lands in the project's **Context** tab, then save your work (see "In a Claude Project" in `system.md`).
 
 ## 8. Tell them
 

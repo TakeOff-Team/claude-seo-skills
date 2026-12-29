@@ -3,18 +3,48 @@
 
     python3 path/to/install.py            into the folder you're in
     python3 path/to/install.py --to DIR   into another folder
+    python3 install.py --download         gets the skills from GitHub first, if you only have this file
 
-It only adds files to .claude/skills. Nothing is downloaded and nothing else changes.
+It only adds files to .claude/skills. Nothing else changes.
 If you already have an older copy of a skill, that copy is moved to .claude/old-seo-skills first.
 """
 import argparse
 import filecmp
+import re
 import shutil
+import ssl
 import sys
+import tempfile
+import urllib.request
 from datetime import datetime
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent / "skills"
+HERE = Path(__file__).resolve().parent / ".claude" / "skills"
+RAW = "https://raw.githubusercontent.com/TakeOff-Team/claude-seo-skills/main/"
+
+
+def get(name, ctx):
+    with urllib.request.urlopen(RAW + name, timeout=30, context=ctx) as r:
+        return r.read()
+
+
+def download(to):
+    """Gets every skill file listed in files.txt. Works in Claude's cloud too, where GitHub zips are blocked."""
+    ctx = ssl.create_default_context()
+    if not ctx.get_ca_certs():
+        for path in ("/etc/ssl/cert.pem", "/etc/ssl/certs/ca-certificates.crt"):
+            try:
+                ctx.load_verify_locations(path)
+                break
+            except (OSError, ssl.SSLError):
+                continue
+    for name in get("files.txt", ctx).decode("utf-8").split():
+        if ".." in name or not re.match(r"\.claude/skills/seo-[\w-]+/[\w./-]+$", name):
+            sys.exit("STOPPED: files.txt lists something that isn't an SEO skill: %s" % name)
+        spot = to / name
+        spot.parent.mkdir(parents=True, exist_ok=True)
+        spot.write_bytes(get(name, ctx))
+    return to / ".claude" / "skills"
 
 
 def files(d):
@@ -28,16 +58,26 @@ def same(a, b):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--to", default=".")
-    to = Path(ap.parse_args().to).expanduser().resolve()
+    ap.add_argument("--download", action="store_true")
+    a = ap.parse_args()
+    to = Path(a.to).expanduser().resolve()
     if sys.version_info < (3, 8):
         sys.exit("NEEDS A NEWER PYTHON: this one is %d.%d. Get 3.8 or newer from https://www.python.org/downloads/" % sys.version_info[:2])
-    skills = sorted(p for p in HERE.glob("seo-*") if (p / "SKILL.md").exists()) if HERE.exists() else []
-    if not skills:
-        sys.exit("NO SKILLS FOUND next to install.py. Unzip the whole download and run it from there.")
     if not to.is_dir():
         sys.exit("NO SUCH FOLDER: %s" % to)
     if to == Path.home().resolve() or to == Path(to.anchor):
         sys.exit("PICK A FOLDER FIRST: make one for your business, like 'my-website', open it in Claude, and run this there.")
+    if a.download:
+        with tempfile.TemporaryDirectory() as tmp:
+            install(download(Path(tmp)), to)
+    else:
+        install(HERE, to)
+
+
+def install(src, to):
+    skills = sorted(p for p in src.glob("seo-*") if (p / "SKILL.md").exists()) if src.exists() else []
+    if not skills:
+        sys.exit("NO SKILLS FOUND next to install.py. Run it again with --download on the end.")
     home = to / ".claude" / "skills"
     home.mkdir(parents=True, exist_ok=True)
     old = to / ".claude" / "old-seo-skills" / datetime.now().strftime("%Y-%m-%d-%H%M%S")

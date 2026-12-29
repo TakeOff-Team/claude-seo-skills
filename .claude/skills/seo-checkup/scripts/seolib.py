@@ -112,6 +112,16 @@ def fetch(url, ua=UA, timeout=15, retries=1, method="GET"):
     return {"url": url, "final": current, "status": 0, "headers": {}, "body": b"", "hops": hops, "error": "too many redirects", "secs": time.time() - started}
 
 
+def cloud_block(res):
+    """True when the cloud space Claude runs in isn't allowed to open this site yet. That's not the website's doing."""
+    if "host_not_allowed" in res["headers"].get("x-deny-reason", ""):
+        return True
+    return res["status"] == 0 and bool(re.search(r"tunnel connection failed: 403|host_not_allowed", str(res["error"]), re.I))
+
+
+CLOUD_NOTE = "NOT ALLOWED YET: this cloud space can't open %s. Nothing is wrong with the website. See 'If the cloud can't open the site' in the seo-checkup SKILL.md."
+
+
 def text_of(res):
     ctype = res["headers"].get("content-type", "")
     m = re.search(r"charset=([\w-]+)", ctype, re.I)
